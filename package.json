@@ -1,0 +1,63 @@
+{
+  "name": "@kylecodes/http-client",
+  "version": "0.1.0",
+  "description": "A single typed fetch wrapper: structured requests in, zod-validated values out, structured errors on failure.",
+  "license": "MIT",
+  "author": "Kyle Muldoon",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KyleCodes/http-client.git"
+  },
+  "homepage": "https://github.com/KyleCodes/http-client#readme",
+  "bugs": "https://github.com/KyleCodes/http-client/issues",
+  "keywords": [
+    "fetch",
+    "http",
+    "client",
+    "zod",
+    "typed",
+    "typescript"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "default": "./dist/client.js"
+    },
+    "./error": {
+      "types": "./dist/error.d.ts",
+      "default": "./dist/error.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/__tests__"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build && bun test"
+  },
+  "peerDependencies": {
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "bun-types": "^1.3.0",
+    "typescript": "^5.5.0",
+    "zod": "4.4.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
